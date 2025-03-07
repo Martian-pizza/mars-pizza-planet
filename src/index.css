@@ -44,6 +44,15 @@
   .glass {
     @apply bg-white/10 backdrop-blur-md border border-white/20;
   }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @keyframes float {
@@ -64,4 +73,3 @@
 .animate-fade-in {
   animation: fade-in 0.3s ease-out;
 }
-

@@ -1,17 +1,20 @@
 
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
-import { Plus } from "lucide-react";
+import { Plus, Heart } from "lucide-react";
+import { useState } from "react";
 
 interface PizzaCardProps {
   name: string;
   description: string;
   price: number;
   image: string;
+  rating?: number;
 }
 
-const PizzaCard = ({ name, description, price, image }: PizzaCardProps) => {
+const PizzaCard = ({ name, description, price, image, rating }: PizzaCardProps) => {
   const { toast } = useToast();
+  const [isFavorite, setIsFavorite] = useState(false);
 
   const handleAddToCart = () => {
     toast({
@@ -20,27 +23,40 @@ const PizzaCard = ({ name, description, price, image }: PizzaCardProps) => {
     });
   };
 
+  const toggleFavorite = () => {
+    setIsFavorite(!isFavorite);
+    toast({
+      title: isFavorite ? "Removed from favorites" : "Added to favorites",
+      description: `${name} has been ${isFavorite ? "removed from" : "added to"} your favorites`,
+    });
+  };
+
   return (
-    <div className="glass rounded-lg overflow-hidden transition-all duration-300 hover:scale-105">
-      <div className="aspect-[4/3] relative overflow-hidden">
+    <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
+      <div className="relative aspect-square overflow-hidden">
         <img
           src={image}
           alt={name}
-          className="object-cover w-full h-full transition-transform duration-300 hover:scale-110"
+          className="object-cover w-full h-full"
         />
+        <button 
+          onClick={toggleFavorite}
+          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white transition-colors"
+        >
+          <Heart 
+            className={`w-5 h-5 ${isFavorite ? "fill-red-500 text-red-500" : "text-gray-600"}`} 
+          />
+        </button>
       </div>
-      <div className="p-4">
-        <h3 className="text-xl font-semibold text-white mb-2">{name}</h3>
-        <p className="text-gray-300 text-sm mb-4">{description}</p>
+      <div className="p-3">
+        <h3 className="text-base font-bold text-gray-800 truncate">{name}</h3>
+        <p className="text-xs text-gray-500 line-clamp-2 h-8 mb-1">{description}</p>
         <div className="flex items-center justify-between">
-          <span className="text-white font-semibold">${price.toFixed(2)}</span>
-          <Button
-            onClick={handleAddToCart}
-            className="bg-primary hover:bg-primary/90 text-white"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            Add to Cart
-          </Button>
+          <div className="flex items-center">
+            <span className="text-yellow-400">★</span>
+            <span className="text-sm text-gray-700 ml-1">{rating?.toFixed(1) || "N/A"}</span>
+          </div>
+          <span className="text-sm font-semibold text-gray-900">${price.toFixed(2)}</span>
         </div>
       </div>
     </div>
