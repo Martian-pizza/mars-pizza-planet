@@ -1,5 +1,6 @@
 
 import PizzaCard from "@/components/PizzaCard";
+import Navbar from "@/components/Navbar";
 
 const PIZZA_CATEGORIES = {
   classic: [
@@ -34,49 +35,53 @@ const PIZZA_CATEGORIES = {
 
 const Index = () => {
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h1 className="text-4xl sm:text-6xl font-bold text-white mb-4 float">
-            MARTIAN PIZZA
-          </h1>
-          <p className="text-gray-400 text-lg">
-            Out of this world flavors, delivered to your dome
-          </p>
-        </div>
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      
+      <div className="flex-1 py-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h1 className="text-4xl sm:text-6xl font-bold text-white mb-4 float">
+              MARTIAN PIZZA
+            </h1>
+            <p className="text-gray-400 text-lg">
+              Out of this world flavors, delivered to your dome
+            </p>
+          </div>
 
-        <div className="space-y-16">
-          {/* Classic Pizzas */}
-          <section>
-            <div className="flex items-center mb-8">
-              <div className="h-px flex-1 bg-white/10"></div>
-              <h2 className="text-2xl font-semibold text-white px-4">
-                Classic Favorites
-              </h2>
-              <div className="h-px flex-1 bg-white/10"></div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {PIZZA_CATEGORIES.classic.map((pizza) => (
-                <PizzaCard key={pizza.name} {...pizza} />
-              ))}
-            </div>
-          </section>
+          <div className="space-y-16">
+            {/* Classic Pizzas */}
+            <section id="menu">
+              <div className="flex items-center mb-8">
+                <div className="h-px flex-1 bg-white/10"></div>
+                <h2 className="text-2xl font-semibold text-white px-4">
+                  Classic Favorites
+                </h2>
+                <div className="h-px flex-1 bg-white/10"></div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {PIZZA_CATEGORIES.classic.map((pizza) => (
+                  <PizzaCard key={pizza.name} {...pizza} />
+                ))}
+              </div>
+            </section>
 
-          {/* Specialty Pizzas */}
-          <section>
-            <div className="flex items-center mb-8">
-              <div className="h-px flex-1 bg-white/10"></div>
-              <h2 className="text-2xl font-semibold text-white px-4">
-                Martian Specialties
-              </h2>
-              <div className="h-px flex-1 bg-white/10"></div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {PIZZA_CATEGORIES.specialty.map((pizza) => (
-                <PizzaCard key={pizza.name} {...pizza} />
-              ))}
-            </div>
-          </section>
+            {/* Specialty Pizzas */}
+            <section>
+              <div className="flex items-center mb-8">
+                <div className="h-px flex-1 bg-white/10"></div>
+                <h2 className="text-2xl font-semibold text-white px-4">
+                  Martian Specialties
+                </h2>
+                <div className="h-px flex-1 bg-white/10"></div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {PIZZA_CATEGORIES.specialty.map((pizza) => (
+                  <PizzaCard key={pizza.name} {...pizza} />
+                ))}
+              </div>
+            </section>
+          </div>
         </div>
       </div>
     </div>
