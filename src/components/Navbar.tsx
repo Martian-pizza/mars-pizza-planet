@@ -1,7 +1,8 @@
 
 import { useState } from "react";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Download, Menu, ShoppingBag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MENU_PDF } from "@/data/menu";
 
 interface NavbarProps {
   cartCount: number;
@@ -45,7 +46,13 @@ const Navbar = ({ cartCount, onCartOpen }: NavbarProps) => {
           ))}
         </div>
 
-        <div className="hidden items-center md:flex">
+        <div className="hidden items-center gap-2 md:flex">
+          <Button asChild variant="ghost" className="rounded-full px-4 text-muted-foreground hover:bg-secondary hover:text-primary">
+            <a href={MENU_PDF.href} download={MENU_PDF.fileName} title={`Download our menu (PDF, ${MENU_PDF.size})`}>
+              <Download aria-hidden="true" />
+              Menu PDF
+            </a>
+          </Button>
           <Button
             type="button"
             variant="outline"
@@ -107,6 +114,15 @@ const Navbar = ({ cartCount, onCartOpen }: NavbarProps) => {
                 {link.label}
               </a>
             ))}
+            <a
+              href={MENU_PDF.href}
+              download={MENU_PDF.fileName}
+              className="mt-1 flex items-center gap-2 rounded-md border-t border-border px-3 py-3 text-sm font-medium text-primary transition-colors hover:bg-secondary"
+              onClick={closeMenu}
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              Download menu (PDF, {MENU_PDF.size})
+            </a>
           </div>
         </div>
       )}
