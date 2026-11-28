@@ -1,11 +1,3 @@
-import friesAsset from "@/assets/fries.png.asset.json";
-import garlicBreadAsset from "@/assets/garlic-bread-sticks.png.asset.json";
-import magicMushroomAsset from "@/assets/magic-mushroom.png.asset.json";
-import moltenLavaCakeAsset from "@/assets/molten-lava-cake.jpg.asset.json";
-import paneerCheeseParcelAsset from "@/assets/paneer-cheese-parcel.jpeg.asset.json";
-import paneerParcelAsset from "@/assets/paneer-parcel.jpeg.asset.json";
-import paneerTikkaAsset from "@/assets/paneer-tikka-pizza.jpeg.asset.json";
-
 export type MenuCategory = "pizza" | "sides" | "dessert";
 
 export interface MenuItem {
@@ -22,49 +14,56 @@ export const MENU_ITEMS: MenuItem[] = [
     name: "Magic Mushroom",
     description: "A colorful, cheesy pizza loaded with mushrooms, olives, corn, and more.",
     category: "pizza",
-    image: magicMushroomAsset.url,
+    image: "/images/magic-mushroom.webp",
   },
   {
     id: "paneer-tikka",
     name: "Paneer Tikka Pizza",
     description: "Tikka-spiced paneer, peppers, and melted cheese on a golden crust.",
     category: "pizza",
-    image: paneerTikkaAsset.url,
+    image: "/images/paneer-tikka.webp",
   },
   {
     id: "garlic-bread-sticks",
     name: "Garlic Bread Sticks",
     description: "Warm, golden bread sticks with herbs and a savory garlic finish.",
     category: "sides",
-    image: garlicBreadAsset.url,
+    image: "/images/garlic-bread-sticks.webp",
   },
   {
     id: "fries",
     name: "Fries",
     description: "A classic golden side for the ride.",
     category: "sides",
-    image: friesAsset.url,
+    image: "/images/fries.webp",
   },
   {
     id: "paneer-parcel",
     name: "Paneer Parcel",
     description: "A flaky, golden parcel filled with paneer and herbs.",
     category: "sides",
-    image: paneerParcelAsset.url,
+    image: "/images/paneer-parcel.webp",
   },
   {
     id: "paneer-cheese-parcel",
     name: "Paneer Cheese Parcel",
     description: "A golden parcel with paneer and a rich cheese filling.",
     category: "sides",
-    image: paneerCheeseParcelAsset.url,
+    image: "/images/paneer-cheese-parcel.webp",
+  },
+  {
+    id: "paneer-wrap",
+    name: "Paneer Wrap",
+    description: "A soft wrap filled with spiced paneer and vegetables.",
+    category: "sides",
+    image: "/images/paneer-wrap.webp",
   },
   {
     id: "molten-lava-cake",
     name: "Molten Lava Cake",
     description: "A soft chocolate cake with a warm, gooey center.",
     category: "dessert",
-    image: moltenLavaCakeAsset.url,
+    image: "/images/choco-lava-cake.webp",
   },
 ];
 

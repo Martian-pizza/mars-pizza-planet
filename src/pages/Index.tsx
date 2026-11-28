@@ -102,7 +102,7 @@ const Index = () => {
             </div>
 
             <div className="mt-14 grid gap-4 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
-              {MENU_ITEMS.slice(1, 5).map((item) => (
+              {MENU_ITEMS.filter((item) => ["paneer-tikka", "garlic-bread-sticks", "paneer-wrap", "molten-lava-cake"].includes(item.id)).map((item) => (
                 <a
                   key={item.id}
                   href="#menu"
@@ -220,7 +220,7 @@ const Index = () => {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 sm:flex-row">
           <a href="#home" className="flex items-center gap-2">
             <img
-              src="/lovable-uploads/29c32467-a36b-4f22-9e54-749851e1e386.png"
+              src="/images/martian-logo.webp"
               alt=""
               className="h-9 w-9 object-contain"
             />

@@ -24,7 +24,7 @@ const Navbar = ({ cartCount, onCartOpen }: NavbarProps) => {
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4">
         <a href="#home" className="flex min-w-0 items-center gap-2" onClick={closeMenu}>
           <img
-            src="/lovable-uploads/29c32467-a36b-4f22-9e54-749851e1e386.png"
+            src="/images/martian-logo.webp"
             alt="Martian Pizza logo"
             className="h-11 w-11 shrink-0 object-contain"
           />
