@@ -1,102 +1,112 @@
 
 import { useState } from "react";
-import { Menu, ShoppingCart, X } from "lucide-react";
-import { Button } from "./ui/button";
-import { useToast } from "@/components/ui/use-toast";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-const Navbar = () => {
+interface NavbarProps {
+  cartCount: number;
+  onCartOpen: () => void;
+}
+
+const NAV_LINKS = [
+  { label: "Home", href: "#home" },
+  { label: "Menu", href: "#menu" },
+  { label: "About", href: "#about" },
+];
+
+const Navbar = ({ cartCount, onCartOpen }: NavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { toast } = useToast();
-  
-  const handleCartClick = () => {
-    toast({
-      title: "Cart",
-      description: "Cart functionality coming soon!",
-    });
-  };
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
-    <nav className="glass sticky top-0 z-50 px-4 py-3">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo */}
-        <div className="flex items-center">
-          <img 
-            src="/lovable-uploads/29c32467-a36b-4f22-9e54-749851e1e386.png" 
-            alt="Martian Pizza Logo" 
-            className="h-12 w-12 mr-2"
+    <nav className="sticky top-0 z-40 border-b border-border/70 bg-background/95 px-4 backdrop-blur-md sm:px-6">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4">
+        <a href="#home" className="flex min-w-0 items-center gap-2" onClick={closeMenu}>
+          <img
+            src="/lovable-uploads/29c32467-a36b-4f22-9e54-749851e1e386.png"
+            alt="Martian Pizza logo"
+            className="h-11 w-11 shrink-0 object-contain"
           />
-          <span className="text-white font-bold text-xl hidden sm:inline-block">
+          <span className="whitespace-nowrap font-outfit text-base font-bold text-primary sm:text-lg">
             Martian Pizza
           </span>
+        </a>
+
+        <div className="hidden items-center gap-8 md:flex">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
-        
-        {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-6">
-          <a href="/" className="text-white hover:text-primary transition-colors">
-            Home
-          </a>
-          <a href="#menu" className="text-white hover:text-primary transition-colors">
-            Menu
-          </a>
-          <a href="#about" className="text-white hover:text-primary transition-colors">
-            About
-          </a>
-          <Button 
-            variant="outline" 
-            className="border-white text-white hover:bg-white/10"
-            onClick={handleCartClick}
+
+        <div className="hidden items-center md:flex">
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-full border-primary/25 px-4 text-foreground hover:bg-secondary"
+            onClick={onCartOpen}
           >
-            <ShoppingCart className="mr-2 h-4 w-4" />
+            <ShoppingBag aria-hidden="true" />
             Cart
+            {cartCount > 0 && (
+              <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                {cartCount}
+              </span>
+            )}
           </Button>
         </div>
-        
-        {/* Mobile Navigation Toggle */}
-        <div className="md:hidden flex items-center">
-          <Button 
-            variant="outline" 
-            size="icon" 
-            className="mr-2 border-white text-white hover:bg-white/10"
-            onClick={handleCartClick}
-          >
-            <ShoppingCart className="h-4 w-4" />
-          </Button>
-          <Button 
-            variant="outline" 
+
+        <div className="flex items-center gap-2 md:hidden">
+          <Button
+            type="button"
+            variant="outline"
             size="icon"
-            className="border-white text-white hover:bg-white/10"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="relative rounded-full border-primary/25"
+            onClick={onCartOpen}
+            aria-label={`Open cart${cartCount > 0 ? `, ${cartCount} items` : ""}`}
+            title="Open cart"
           >
-            {isMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            <ShoppingBag aria-hidden="true" />
+            {cartCount > 0 && (
+              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground">
+                {cartCount}
+              </span>
+            )}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="rounded-full border-primary/25"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            title={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </Button>
         </div>
       </div>
-      
-      {/* Mobile Navigation Menu */}
+
       {isMenuOpen && (
-        <div className="md:hidden glass absolute top-full left-0 right-0 p-4 border-t border-white/10 animate-fade-in">
-          <div className="flex flex-col space-y-4">
-            <a 
-              href="/" 
-              className="text-white hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Home
-            </a>
-            <a 
-              href="#menu" 
-              className="text-white hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              Menu
-            </a>
-            <a 
-              href="#about" 
-              className="text-white hover:text-primary transition-colors"
-              onClick={() => setIsMenuOpen(false)}
-            >
-              About
-            </a>
+        <div className="absolute inset-x-0 top-full border-b border-border bg-background px-5 py-4 shadow-sm md:hidden">
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="rounded-md px-3 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                onClick={closeMenu}
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
         </div>
       )}

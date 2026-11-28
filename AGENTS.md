@@ -1,0 +1,2 @@
+# Project architecture rules
+- Keep the catalog and its temporary cart state in the existing single-page React experience until persistent ordering is explicitly requested; this keeps the app client-only and avoids implying orders are stored.

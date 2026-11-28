@@ -1,66 +1,48 @@
-
 import { Button } from "@/components/ui/button";
-import { useToast } from "@/components/ui/use-toast";
-import { Plus, Heart } from "lucide-react";
-import { useState } from "react";
+import type { MenuItem } from "@/data/menu";
+import { Plus } from "lucide-react";
 
 interface PizzaCardProps {
-  name: string;
-  description: string;
-  price: number;
-  image: string;
-  rating?: number;
+  item: MenuItem;
+  onAdd: (itemId: string) => void;
 }
 
-const PizzaCard = ({ name, description, price, image, rating }: PizzaCardProps) => {
-  const { toast } = useToast();
-  const [isFavorite, setIsFavorite] = useState(false);
+const CATEGORY_LABELS = {
+  pizza: "Pizza",
+  sides: "Side",
+  dessert: "Dessert",
+} as const;
 
-  const handleAddToCart = () => {
-    toast({
-      title: "Added to cart",
-      description: `${name} has been added to your cart`,
-    });
-  };
-
-  const toggleFavorite = () => {
-    setIsFavorite(!isFavorite);
-    toast({
-      title: isFavorite ? "Removed from favorites" : "Added to favorites",
-      description: `${name} has been ${isFavorite ? "removed from" : "added to"} your favorites`,
-    });
-  };
-
-  return (
-    <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-all duration-300">
-      <div className="relative aspect-square overflow-hidden">
-        <img
-          src={image}
-          alt={name}
-          className="object-cover w-full h-full"
-        />
-        <button 
-          onClick={toggleFavorite}
-          className="absolute top-2 right-2 p-1.5 rounded-full bg-white/80 hover:bg-white transition-colors"
+const PizzaCard = ({ item, onAdd }: PizzaCardProps) => (
+  <article className="group overflow-hidden rounded-md border border-border bg-card transition-shadow hover:shadow-md">
+    <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+      <img
+        src={item.image}
+        alt={item.name}
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        loading="lazy"
+      />
+      <span className="absolute left-3 top-3 rounded-full border border-border/80 bg-background/90 px-3 py-1 text-xs font-semibold text-foreground">
+        {CATEGORY_LABELS[item.category]}
+      </span>
+    </div>
+    <div className="flex min-h-40 flex-col p-4">
+      <h3 className="text-lg font-semibold leading-snug text-card-foreground">{item.name}</h3>
+      <p className="mt-2 line-clamp-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
+      <div className="mt-auto flex justify-end pt-4">
+        <Button
+          type="button"
+          size="sm"
+          className="rounded-full px-4"
+          onClick={() => onAdd(item.id)}
+          aria-label={`Add ${item.name} to cart`}
         >
-          <Heart 
-            className={`w-5 h-5 ${isFavorite ? "fill-red-500 text-red-500" : "text-gray-600"}`} 
-          />
-        </button>
-      </div>
-      <div className="p-3">
-        <h3 className="text-base font-bold text-gray-800 truncate">{name}</h3>
-        <p className="text-xs text-gray-500 line-clamp-2 h-8 mb-1">{description}</p>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <span className="text-yellow-400">★</span>
-            <span className="text-sm text-gray-700 ml-1">{rating?.toFixed(1) || "N/A"}</span>
-          </div>
-          <span className="text-sm font-semibold text-gray-900">${price.toFixed(2)}</span>
-        </div>
+          <Plus aria-hidden="true" />
+          Add
+        </Button>
       </div>
     </div>
-  );
-};
+  </article>
+);
 
 export default PizzaCard;
